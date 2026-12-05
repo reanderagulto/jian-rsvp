@@ -90,7 +90,7 @@ export default function Admin() {
       <div className="glass rounded-3xl overflow-hidden">
         <div className="p-6 bg-deep-blue text-white flex items-center justify-between gap-4">
           <div>
-            <h1 className="font-serif font-bold text-2xl">
+            <h1 className="font-heading font-bold text-2xl">
               Celebration management
             </h1>
             <p className="text-xs text-powder-blue">
@@ -111,8 +111,7 @@ export default function Admin() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-4 py-2 rounded-t-xl ${tab === t ? "bg-white text-deep-blue border border-b-0 border-powder-blue" : "hover:text-deep-blue"}`}
-            >
+              className={`px-4 py-2 rounded-t-xl ${tab === t ? "bg-white text-deep-blue border border-b-0 border-powder-blue" : "hover:text-deep-blue"}`}>
               {t}
             </button>
           ))}
@@ -137,8 +136,7 @@ export default function Admin() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-deep-blue text-white text-xs px-5 py-3 rounded-full shadow-xl"
-        >
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-deep-blue text-white text-xs px-5 py-3 rounded-full">
           {toast}
         </div>
       )}

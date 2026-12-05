@@ -31,7 +31,6 @@ export type Rsvp = {
   attending: boolean;
   headcount: number;
   companions: string[];
-  dietary: string;
   notes: string | null;
   created_at: string;
 };

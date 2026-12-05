@@ -30,13 +30,11 @@ export default function Gallery({
       <div className="relative">
         <div
           ref={track}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {images.map((g, i) => (
             <div
               key={g.id}
-              className="snap-center shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-3xl p-1.5 bg-gradient-to-b from-gold-accent/60 via-champagne to-powder-blue shadow-soft"
-            >
+              className="snap-center shrink-0 w-64 sm:w-80 aspect-[4/5] rounded-3xl p-1.5 bg-gradient-to-b from-gold-accent/60 via-champagne to-powder-blue">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={g.url}
@@ -52,8 +50,7 @@ export default function Gallery({
             key={l}
             aria-label={`${l} photos`}
             onClick={() => go(i ? 1 : -1)}
-            className={`hidden sm:flex absolute top-1/2 -translate-y-1/2 ${i ? "-right-5" : "-left-5"} w-10 h-10 rounded-full glass items-center justify-center text-deep-blue hover:bg-powder-light`}
-          >
+            className={`hidden sm:flex absolute top-1/2 -translate-y-1/2 ${i ? "-right-5" : "-left-5"} w-10 h-10 rounded-full glass items-center justify-center text-deep-blue hover:bg-powder-light`}>
             {i ? "›" : "‹"}
           </button>
         ))}

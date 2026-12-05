@@ -20,7 +20,6 @@ export default function RsvpSection() {
       attending,
       headcount: attending ? headcount : 0,
       companions: attending ? companions : [],
-      dietary: attending ? f.get("dietary") : "Standard",
       notes: f.get("notes"),
     });
     if (error) return setNote("Something went wrong. Please try again.");
@@ -35,8 +34,8 @@ export default function RsvpSection() {
   return (
     <section id="rsvp" className="bg-powder-light">
       <div className="max-w-5xl mx-auto px-4 py-10 md:py-16">
-        <div className="glass rounded-3xl p-6 sm:p-10 border-gold-accent/40 shadow-xl">
-          <SectionHead eyebrow="Will you join us?" title="RSVP" />
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border-gold-accent/40">
+          <SectionHead title="RSVP" />
           <form onSubmit={submit} className="space-y-5">
             <div className="grid grid-cols-2 gap-4">
               {(
@@ -49,8 +48,7 @@ export default function RsvpSection() {
                   type="button"
                   key={String(v)}
                   onClick={() => setAttending(v)}
-                  className={`p-4 rounded-2xl border-2 text-sm font-semibold ${attending === v ? "border-deep-blue bg-powder-light" : "border-powder-blue bg-white"}`}
-                >
+                  className={`p-4 rounded-2xl border-2 text-sm font-semibold ${attending === v ? "border-deep-blue bg-powder-light" : "border-powder-blue bg-white"}`}>
                   {l}
                 </button>
               ))}
@@ -67,31 +65,19 @@ export default function RsvpSection() {
             </div>
             {attending && (
               <>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="label">Total attendees</label>
-                    <select
-                      value={headcount}
-                      onChange={(e) => setHeadcount(+e.target.value)}
-                      className="input"
-                    >
-                      {[1, 2, 3, 4, 5].map((n) => (
-                        <option key={n} value={n}>
-                          {n}
-                          {n === 5 ? "+" : ""}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="label">Dietary preference</label>
-                    <select name="dietary" className="input">
-                      <option>Standard</option>
-                      <option>Vegetarian</option>
-                      <option>Kids Menu</option>
-                      <option>Allergies</option>
-                    </select>
-                  </div>
+                <div>
+                  <label className="label">Total attendees</label>
+                  <select
+                    value={headcount}
+                    onChange={(e) => setHeadcount(+e.target.value)}
+                    className="input">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                        {n === 5 ? "+" : ""}
+                      </option>
+                    ))}
+                  </select>
                 </div>
                 {Array.from({ length: headcount - 1 }, (_, i) => (
                   <input
@@ -107,7 +93,10 @@ export default function RsvpSection() {
               <label className="label">Note for the parents (optional)</label>
               <textarea name="notes" rows={2} className="input" />
             </div>
-            <button className="btn w-full">Send RSVP</button>
+            <div className="text-center w-[max-content] mx-auto">
+              <button className="btn">Send RSVP</button>
+            </div>
+
             {note && (
               <p role="status" className="text-sm text-center text-deep-blue">
                 {note}

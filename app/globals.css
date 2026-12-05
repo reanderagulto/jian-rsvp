@@ -1,22 +1,18 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root {
-  --font-serif: "Cormorant Garamond Variable";
-  --font-sans: "Plus Jakarta Sans Variable";
-}
 body {
   @apply bg-ivory text-deep-blue font-sans antialiased;
   overflow-x: hidden;
   background-image:
     radial-gradient(
       circle at 10% 20%,
-      rgba(208, 225, 249, 0.3) 0%,
+      rgba(188, 230, 223, 0.45) 0%,
       transparent 40%
     ),
     radial-gradient(
       circle at 90% 80%,
-      rgba(230, 218, 206, 0.3) 0%,
+      rgba(75, 107, 166, 0.14) 0%,
       transparent 40%
     );
 }
@@ -25,13 +21,13 @@ body {
     @apply bg-white/85 backdrop-blur-md border border-powder-blue/50 shadow-soft;
   }
   .heading {
-    @apply font-serif font-bold text-deep-blue;
+    @apply font-heading font-semibold text-deep-blue;
   }
   .eyebrow {
     @apply text-xs uppercase tracking-widest text-gold-accent font-semibold;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-blue text-white text-sm font-semibold shadow-md transition hover:bg-slate-soft disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-blue text-white text-sm font-semibold transition hover:bg-slate-soft disabled:opacity-50;
   }
   .btn-soft {
     @apply inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-powder-light text-deep-blue text-xs font-semibold border border-powder-blue hover:bg-powder-blue/40;

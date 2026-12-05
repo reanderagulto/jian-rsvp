@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { type Settings, assetUrl } from "@/lib/supabase";
 
 const BASE_LINKS = [
-  { href: "#details", label: "Event details" },
-  { href: "#gifts", label: "Gift Registry" },
-  { href: "#messages", label: "Message Board" },
+  { href: "/#details", label: "Event details" },
+  { href: "/#gifts", label: "Gift Registry" },
+  { href: "/#messages", label: "Message Board" },
 ];
 
 export default function Navbar({
@@ -16,11 +18,12 @@ export default function Navbar({
   hasGallery?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   const LINKS = hasGallery
     ? [
         BASE_LINKS[0],
-        { href: "#gallery", label: "Gallery" },
+        { href: "/#gallery", label: "Gallery" },
         ...BASE_LINKS.slice(1),
       ]
     : BASE_LINKS;
@@ -35,9 +38,10 @@ export default function Navbar({
   return (
     <nav className="fixed top-0 inset-x-0 z-40">
       <div className="max-w-6xl mx-auto px-4">
-        <div className="glass rounded-b-2xl h-16 px-6 flex items-center justify-between">
-          <a href="/" className="heading text-xl">
+        <div className="bg-white rounded-b-2xl h-16 px-6 flex items-center justify-between">
+          <Link href="/" className="heading text-xl">
             {s.favicon && (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={assetUrl(s.favicon)}
                 alt={`Photo of ${s.babyName}`}
@@ -45,22 +49,28 @@ export default function Navbar({
               />
             )}
             Jian{" "}
-            <span className="text-gold-accent font-light italic">Enoch</span>
-          </a>
+            <span className="font-script text-gold-accent font-semibold text-2xl">
+              Enoch
+            </span>
+          </Link>
 
           {/* Desktop menu */}
           <div className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-soft">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-deep-blue">
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`hover:text-deep-blue ${
+                  pathname === l.href ? "text-deep-blue font-semibold" : ""
+                }`}>
                 {l.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#rsvp"
-              className="px-5 py-2 rounded-full bg-deep-blue text-white hover:bg-slate-soft"
-            >
+            <Link
+              href="/#rsvp"
+              className="px-5 py-2 rounded-full bg-deep-blue text-white hover:bg-slate-soft">
               RSVP
-            </a>
+            </Link>
           </div>
 
           {/* Hamburger button (mobile only) */}
@@ -70,8 +80,7 @@ export default function Navbar({
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="md:hidden p-2 -mr-2 rounded-lg text-deep-blue hover:bg-powder-light focus:outline-none focus:ring-2 focus:ring-deep-blue"
-          >
+            className="md:hidden p-2 -mr-2 rounded-lg text-deep-blue hover:bg-powder-light focus:outline-none focus:ring-2 focus:ring-deep-blue">
             <svg
               width="24"
               height="24"
@@ -80,8 +89,7 @@ export default function Navbar({
               stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
-              aria-hidden="true"
-            >
+              aria-hidden="true">
               {open ? (
                 <path d="M6 6l12 12M18 6L6 18" />
               ) : (
@@ -99,27 +107,26 @@ export default function Navbar({
             open
               ? "grid-rows-[1fr] opacity-100 visible"
               : "grid-rows-[0fr] opacity-0 invisible"
-          }`}
-        >
+          }`}>
           <div className="overflow-hidden min-h-0">
-            <div className="glass rounded-2xl mt-2 p-4 flex flex-col text-center font-medium text-slate-soft shadow-xl">
+            <div className="glass rounded-2xl mt-2 p-4 flex flex-col text-center font-medium text-slate-soft">
               {LINKS.map((l) => (
-                <a
+                <Link
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="py-3 border-b border-powder-light hover:text-deep-blue"
-                >
+                  className={`py-3 border-b border-powder-light hover:text-deep-blue ${
+                    pathname === l.href ? "text-deep-blue font-semibold" : ""
+                  }`}>
                   {l.label}
-                </a>
+                </Link>
               ))}
-              <a
-                href="#rsvp"
+              <Link
+                href="/#rsvp"
                 onClick={() => setOpen(false)}
-                className="mt-4 px-5 py-3 rounded-full bg-deep-blue text-white font-semibold hover:bg-slate-soft"
-              >
+                className="mt-4 px-5 py-3 rounded-full bg-deep-blue text-white font-semibold hover:bg-slate-soft">
                 RSVP now
-              </a>
+              </Link>
             </div>
           </div>
         </div>
