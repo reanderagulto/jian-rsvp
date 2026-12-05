@@ -5,7 +5,14 @@ import {
   type Item,
   type Run,
 } from "@/lib/supabase";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const DEFAULT_ITEM_IMAGE = "/images/registry-placeholder.svg";
+const REGISTRY_UPLOAD_PATH = "/storage/v1/object/public/site-assets/registry/";
+
+function isUploadedImage(url: string | null | undefined) {
+  return Boolean(url?.includes(REGISTRY_UPLOAD_PATH));
+}
 export default function RegistryTab({
   items,
   claims,
@@ -17,9 +24,26 @@ export default function RegistryTab({
 }) {
   const [editingItem, setEditingItem] = useState<Item | null>(null);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [selectedPreviewUrl, setSelectedPreviewUrl] = useState<string | null>(
+    null,
+  );
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageError, setImageError] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("All");
+
+  useEffect(() => {
+    if (!selectedImage || !selectedImage.type.startsWith("image/")) {
+      setSelectedPreviewUrl(null);
+      return;
+    }
+    const objectUrl = URL.createObjectURL(selectedImage);
+    setSelectedPreviewUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [selectedImage]);
+
+  const formPreviewUrl =
+    selectedPreviewUrl ??
+    (isUploadedImage(editingItem?.image_url) ? editingItem!.image_url! : null);
   const filteredItems =
     categoryFilter === "All"
       ? items
@@ -150,27 +174,45 @@ export default function RegistryTab({
         <h2 className="heading text-lg sm:col-span-2">
           {editingItem ? "Edit a need" : "Add a need"}
         </h2>
-        <label className="btn cursor-pointer w-fit">
-          {selectedImage ? "Replace selected image" : "Upload item image"}
-          <input
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            hidden
-            disabled={uploadingImage}
-            onChange={(e) => {
-              setSelectedImage(e.target.files?.[0] ?? null);
-              setImageError("");
-              e.target.value = "";
-            }}
-          />
-        </label>
-        <div className="text-sm text-slate-soft">
-          {selectedImage
-            ? selectedImage.name
-            : editingItem?.image_url
-              ? "Current image will be kept unless replaced."
-              : "No image selected."}
-          <p className="text-xs">Upload item image (up to 5 MB).</p>
+        <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
+          <div className="w-24 h-24 rounded-2xl border border-powder-blue bg-powder-light flex items-center justify-center overflow-hidden shrink-0">
+            {formPreviewUrl ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={formPreviewUrl}
+                alt={selectedImage?.name ?? editingItem?.name ?? "Item preview"}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <span className="text-xs text-slate-soft text-center px-2">
+                No image
+              </span>
+            )}
+          </div>
+          <div className="space-y-1.5">
+            <label className="btn cursor-pointer w-fit">
+              {selectedImage ? "Replace selected image" : "Upload item image"}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+                disabled={uploadingImage}
+                onChange={(e) => {
+                  setSelectedImage(e.target.files?.[0] ?? null);
+                  setImageError("");
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            <div className="text-sm text-slate-soft">
+              {selectedImage
+                ? selectedImage.name
+                : editingItem?.image_url
+                  ? "Current image will be kept unless replaced."
+                  : "No image selected."}
+              <p className="text-xs">Upload item image (up to 5 MB).</p>
+            </div>
+          </div>
         </div>
         <input
           name="name"
@@ -245,21 +287,39 @@ export default function RegistryTab({
           ))}
         </select>
       </div>
-      {filteredItems.map((i) => (
-        <div
-          key={i.id}
-          className="p-4 rounded-2xl border border-powder-blue bg-white space-y-2"
-        >
-          <div className="flex flex-wrap justify-between gap-2">
-            <div>
-              <b className="text-sm">{i.name}</b>{" "}
-              <span className="text-xs px-2 py-0.5 rounded-full bg-powder-light">
-                {i.category}
-              </span>
-              <p className="text-xs text-slate-soft">
-                Needed {i.needed} · Covered {i.covered}
-              </p>
-            </div>
+      {filteredItems.map((i) => {
+        const itemImageUrl = isUploadedImage(i.image_url)
+          ? i.image_url!
+          : DEFAULT_ITEM_IMAGE;
+
+        return (
+          <div
+            key={i.id}
+            className="p-4 rounded-2xl border border-powder-blue bg-white space-y-2"
+          >
+            <div className="flex flex-wrap justify-between items-center gap-3">
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={itemImageUrl}
+                  alt={i.name}
+                  onError={(e) => {
+                    if (!e.currentTarget.src.endsWith(DEFAULT_ITEM_IMAGE)) {
+                      e.currentTarget.src = DEFAULT_ITEM_IMAGE;
+                    }
+                  }}
+                  className="w-12 h-12 rounded-xl object-cover border border-powder-blue bg-powder-light shrink-0"
+                />
+                <div>
+                  <b className="text-sm">{i.name}</b>{" "}
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-powder-light">
+                    {i.category}
+                  </span>
+                  <p className="text-xs text-slate-soft">
+                    Needed {i.needed} · Covered {i.covered}
+                  </p>
+                </div>
+              </div>
             <div className="flex gap-2">
               <button
                 type="button"
@@ -297,8 +357,9 @@ export default function RegistryTab({
                 </button>
               </div>
             ))}
-        </div>
-      ))}
+          </div>
+        );
+      })}
       {!filteredItems.length && (
         <p className="text-sm italic text-slate-soft">
           {items.length
