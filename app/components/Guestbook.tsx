@@ -48,8 +48,7 @@ export default function Guestbook({ msgs, s }: { msgs: Msg[]; s: Settings }) {
                 key={m.id}
                 data-aos="fade-up"
                 data-aos-delay={Math.min(idx * 80, 320)}
-                className="glass rounded-2xl p-5"
-              >
+                className="glass rounded-2xl p-5">
                 <p className="font-script text-lg text-slate-soft mb-4">
                   “{m.body}”
                 </p>

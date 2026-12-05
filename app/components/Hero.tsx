@@ -5,39 +5,31 @@ export default function Hero({ s }: { s: Settings }) {
   const cd = useCountdown(s.eventDate);
   return (
     <header className="pt-24 md:pt-32 pb-16 px-4 max-w-5xl mx-auto text-center">
-      <p
-        data-aos="fade-up"
-        className="font-script text-2xl sm:text-3xl text-slate-soft mb-2"
-      >
-        With grateful hearts, we invite you to celebrate…
-      </p>
       <h1
         data-aos="fade-up"
         data-aos-delay="50"
-        className="heading text-5xl sm:text-7xl mb-4"
-      >
+        className="heading text-5xl sm:text-7xl mb-4">
         {s.babyName}
       </h1>
-      <p data-aos="fade-up" data-aos-delay="100" className="eyebrow mb-6">
-        Dedication &amp; Half Birthday Celebration
+      <p data-aos="fade-up" className="text-lg sm:text-xl text-slate-soft mb-2">
+        Dedication &amp; Half Birthday
       </p>
-      <div
-        data-aos="zoom-in"
-        data-aos-delay="120"
-        className="w-52 h-64 rounded-t-full rounded-b-2xl p-2 bg-gradient-to-b from-gold-accent via-champagne to-powder-blue mx-auto overflow-hidden"
-      >
+
+      <div data-aos="zoom-in" data-aos-delay="120" className="w-[65%] mx-auto">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={assetUrl(s.heroPhoto)}
           alt={`Photo of ${s.babyName}`}
-          className="w-full h-full object-cover rounded-t-full rounded-b-xl"
+          className="w-full h-full object-cover"
         />
+      </div>
+      <div className="my-4">
+        <h4 className="uppercase text-xl font-semibold">You're Invited</h4>
       </div>
       <div
         data-aos="fade-up"
         data-aos-delay="160"
-        className="flex flex-wrap justify-center gap-3 text-sm font-medium my-8"
-      >
+        className="flex flex-wrap justify-center gap-3 text-sm font-medium my-8">
         {[s.eventDateText, s.eventTime, s.ceremonyVenue].map((x) => (
           <span
             key={x}
@@ -49,8 +41,7 @@ export default function Hero({ s }: { s: Settings }) {
       <div
         data-aos="fade-up"
         data-aos-delay="200"
-        className="bg-white rounded-3xl p-6 max-w-xl mx-auto mb-8 border-gold-accent/30"
-      >
+        className="bg-white rounded-3xl p-6 max-w-xl mx-auto mb-8 border-gold-accent/30">
         <div className="grid grid-cols-4 gap-3">
           {["Days", "Hours", "Mins", "Secs"].map((l, i) => (
             <div
