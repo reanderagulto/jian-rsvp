@@ -1,9 +1,25 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
-import "@fontsource-variable/cormorant-garamond";
-import "@fontsource-variable/cormorant-garamond/wght-italic.css";
-import "@fontsource-variable/plus-jakarta-sans";
+import { Caveat, Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
+
+const fredoka = Fredoka({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-script",
+  display: "swap",
+});
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const revalidate = 60; // re-check settings at most once a minute
 
@@ -37,7 +53,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      className={`scroll-smooth ${fredoka.variable} ${caveat.variable} ${nunito.variable}`}
+    >
       <body className="min-h-screen">{children}</body>
     </html>
   );

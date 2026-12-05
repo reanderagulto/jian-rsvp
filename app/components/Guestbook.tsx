@@ -22,15 +22,11 @@ export default function Guestbook({ msgs, s }: { msgs: Msg[]; s: Settings }) {
   return (
     <section id="messages" className="bg-white">
       <div className="max-w-5xl mx-auto px-4 py-10 md:py-16">
-        <SectionHead
-          eyebrow="Guestbook"
-          title={`Blessings for ${s.babyName}`}
-        />
+        <SectionHead title={`Messages for ${s.babyName}`} />
         <div className="grid lg:grid-cols-3 gap-8">
           <form
             onSubmit={submit}
-            className="glass rounded-3xl p-6 space-y-4 h-fit"
-          >
+            className="bg-powder-light rounded-3xl p-6 space-y-4 h-fit">
             <h3 className="heading text-xl">Leave a blessing</h3>
             <div>
               <label className="label">Your name *</label>
@@ -48,7 +44,7 @@ export default function Guestbook({ msgs, s }: { msgs: Msg[]; s: Settings }) {
           <div className="lg:col-span-2 grid sm:grid-cols-2 gap-4 content-start">
             {msgs.map((m) => (
               <div key={m.id} className="glass rounded-2xl p-5">
-                <p className="text-sm text-slate-soft italic mb-4">
+                <p className="font-script text-lg text-slate-soft mb-4">
                   “{m.body}”
                 </p>
                 <div className="flex justify-between">

@@ -35,13 +35,11 @@ export default function GiftModal({
   return (
     <div
       className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={onClose}
-    >
+      onClick={onClose}>
       <form
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl max-w-md w-full p-8 space-y-4 shadow-2xl"
-      >
+        className="bg-white rounded-3xl max-w-md w-full p-8 space-y-4">
         <h3 className="heading text-2xl text-center">{item.name}</h3>
         <p className="text-xs text-slate-soft text-center">
           Still needed: {left} of {item.needed}
@@ -52,16 +50,14 @@ export default function GiftModal({
             <button
               type="button"
               onClick={() => setQty(Math.max(1, qty - 1))}
-              className="w-8 h-8 rounded-full bg-white border border-powder-blue"
-            >
+              className="w-8 h-8 rounded-full bg-white border border-powder-blue">
               -
             </button>
             <b>{qty}</b>
             <button
               type="button"
               onClick={() => setQty(Math.min(left, qty + 1))}
-              className="w-8 h-8 rounded-full bg-white border border-powder-blue"
-            >
+              className="w-8 h-8 rounded-full bg-white border border-powder-blue">
               +
             </button>
           </div>

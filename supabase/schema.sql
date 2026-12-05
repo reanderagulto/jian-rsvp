@@ -1,8 +1,9 @@
 -- Run in Supabase SQL Editor. Any authenticated user = admin (disable public sign-ups in Auth settings).
 create table settings (id int primary key default 1 check (id = 1), data jsonb not null);
 create table rsvps (id uuid primary key default gen_random_uuid(), name text not null, contact text not null,
-  attending boolean not null, headcount int not null default 1, companions text[] default '{}', dietary text default 'Standard',
+  attending boolean not null, headcount int not null default 1, companions text[] default '{}',
   notes text, created_at timestamptz default now());
+alter table rsvps drop column if exists dietary;
 create table wishlist_items (id uuid primary key default gen_random_uuid(), name text not null, category text not null,
   description text, price_range text, shop_link text, needed int not null default 1, covered int not null default 0, image_url text, created_at timestamptz default now());
 alter table wishlist_items add column if not exists shop_link text;

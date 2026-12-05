@@ -71,6 +71,23 @@ export default function SettingsTab({
             />
           </div>
         ))}
+        <div className="mb-5">
+          <label className="label" htmlFor="googleMapIframe">
+            Google Maps location iframe
+          </label>
+          <textarea
+            id="googleMapIframe"
+            rows={3}
+            value={s.googleMapIframe ?? ""}
+            onChange={(e) => setS({ ...s, googleMapIframe: e.target.value })}
+            placeholder='Paste Google Maps <iframe> embed code or embed URL (e.g. https://www.google.com/maps/embed?pb=...)'
+            className="input"
+          />
+          <p className="text-xs text-slate-soft mt-1">
+            Optional. Leave blank to automatically map the ceremony venue and
+            address.
+          </p>
+        </div>
         <button className="btn w-fit">Save changes</button>
       </form>
     </div>

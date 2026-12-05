@@ -3,4 +3,5 @@
 node_modules
 public/images/*
 !public/images/registry-placeholder.svg
+!public/images/loading.gif
 public/uploads/*
