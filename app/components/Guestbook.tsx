@@ -26,6 +26,7 @@ export default function Guestbook({ msgs, s }: { msgs: Msg[]; s: Settings }) {
         <div className="grid lg:grid-cols-3 gap-8">
           <form
             onSubmit={submit}
+            data-aos="fade-up"
             className="bg-powder-light rounded-3xl p-6 space-y-4 h-fit">
             <h3 className="heading text-xl">Leave a blessing</h3>
             <div>
@@ -42,8 +43,13 @@ export default function Guestbook({ msgs, s }: { msgs: Msg[]; s: Settings }) {
             </p>
           </form>
           <div className="lg:col-span-2 grid sm:grid-cols-2 gap-4 content-start">
-            {msgs.map((m) => (
-              <div key={m.id} className="glass rounded-2xl p-5">
+            {msgs.map((m, idx) => (
+              <div
+                key={m.id}
+                data-aos="fade-up"
+                data-aos-delay={Math.min(idx * 80, 320)}
+                className="glass rounded-2xl p-5"
+              >
                 <p className="font-script text-lg text-slate-soft mb-4">
                   “{m.body}”
                 </p>

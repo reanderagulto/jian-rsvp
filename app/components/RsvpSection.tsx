@@ -34,7 +34,10 @@ export default function RsvpSection() {
   return (
     <section id="rsvp" className="bg-powder-light">
       <div className="max-w-5xl mx-auto px-4 py-10 md:py-16">
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border-gold-accent/40">
+        <div
+          data-aos="fade-up"
+          className="bg-white rounded-3xl p-6 sm:p-10 border-gold-accent/40"
+        >
           <SectionHead title="RSVP" />
           <form onSubmit={submit} className="space-y-5">
             <div className="grid grid-cols-2 gap-4">

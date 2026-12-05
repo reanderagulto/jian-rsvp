@@ -6,7 +6,7 @@ export default function Registry({ s }: { s: Settings }) {
   return (
     <section id="gifts">
       <div className="max-w-5xl mx-auto px-4 py-10 md:py-16">
-        <div className="bg-white rounded-3xl p-8 text-center">
+        <div data-aos="fade-up" className="bg-white rounded-3xl p-8 text-center">
           <SectionHead
             title={`Blessings for our little
             ${s.babyName}`}

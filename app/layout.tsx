@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { Caveat, Fredoka, Nunito } from "next/font/google";
+import AosInit from "./components/AosInit";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -57,7 +58,10 @@ export default function RootLayout({
       lang="en"
       className={`scroll-smooth ${fredoka.variable} ${caveat.variable} ${nunito.variable}`}
     >
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        <AosInit />
+        {children}
+      </body>
     </html>
   );
 }

@@ -27,7 +27,7 @@ export default function Gallery({
           {s.gallerySubtitle}
         </p>
       )}
-      <div className="relative">
+      <div className="relative" data-aos="fade-up" data-aos-delay="100">
         <div
           ref={track}
           className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
