@@ -19,6 +19,7 @@ export default function EventDetails({ s }: { s: Settings }) {
         <div className="grid md:grid-cols-2 gap-8 mb-8">
           <div
             key={title}
+            data-aos="fade-right"
             className={`bg-powder-light/80 rounded-3xl p-8 border-t-4 ${borderClass}`}>
             <h3 className="heading text-2xl mb-3">{title}</h3>
             <div className="mb-5 border-b-2 pb-3">
@@ -44,11 +45,13 @@ export default function EventDetails({ s }: { s: Settings }) {
               </p>
             </div>
           </div>
-          <EventMap
-            iframe={s.googleMapIframe}
-            query={`${s.ceremonyVenue} ${s.ceremonyAddress}`}
-            title={`Map to ${s.ceremonyVenue}`}
-          />
+          <div data-aos="fade-left" data-aos-delay="120" className="h-full">
+            <EventMap
+              iframe={s.googleMapIframe}
+              query={`${s.ceremonyVenue} ${s.ceremonyAddress}`}
+              title={`Map to ${s.ceremonyVenue}`}
+            />
+          </div>
         </div>
       </div>
     </section>

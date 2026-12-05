@@ -47,7 +47,10 @@ export default function GiftRegistryPage() {
     <>
       <Navbar s={s} hasGallery={hasGallery} />
       <main className="min-h-screen pt-24 md:pt-32 pb-16 px-4 max-w-5xl mx-auto">
-        <div className="bg-white rounded-3xl p-8 text-center mb-8">
+        <div
+          data-aos="fade-up"
+          className="bg-white rounded-3xl p-8 text-center mb-8"
+        >
           <SectionHead title="Our Wishlist" />
           <Link
             href="/"
@@ -105,7 +108,7 @@ export default function GiftRegistryPage() {
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-              {shown.map((i) => {
+              {shown.map((i, idx) => {
                 const imageUrl = i.image_url?.includes(
                   "/storage/v1/object/public/site-assets/registry/",
                 )
@@ -115,7 +118,10 @@ export default function GiftRegistryPage() {
                 return (
                   <div
                     key={i.id}
-                    className="bg-white rounded-3xl overflow-hidden flex flex-col group">
+                    data-aos="fade-up"
+                    data-aos-delay={(idx % 3) * 80}
+                    className="bg-white rounded-3xl overflow-hidden flex flex-col group"
+                  >
                     <div className="w-full h-44 overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -172,7 +178,10 @@ export default function GiftRegistryPage() {
             </div>
           )}
 
-          <details className="glass rounded-3xl p-6 max-w-2xl mx-auto text-center">
+          <details
+            data-aos="fade-up"
+            className="glass rounded-3xl p-6 max-w-2xl mx-auto text-center"
+          >
             <summary className="heading text-xl cursor-pointer">
               Optional monetary gift
             </summary>

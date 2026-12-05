@@ -42,3 +42,10 @@ body {
     @apply block text-xs font-semibold text-deep-blue mb-1;
   }
 }
+@media (max-width: 767px) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
