@@ -120,10 +120,12 @@ export default function GiftRegistryPage() {
                     data-aos="fade-up"
                     data-aos-delay={(idx % 3) * 80}
                     className="bg-white rounded-3xl overflow-hidden flex flex-col group">
+                    {i.shop_link && (
                     <a
                       href={i.shop_link || null}
                       target="_blank"
                       className="w-full h-44 overflow-hidden">
+                      )}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={imageUrl}
