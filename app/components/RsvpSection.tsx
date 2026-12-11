@@ -46,14 +46,14 @@ export default function RsvpSection() {
           data-aos="fade-up"
           className="bg-white rounded-3xl p-6 sm:p-10 border-gold-accent/40"
         >
-          <SectionHead title="RSVP" />
+          <SectionHead title="Are you attending?" />
 
           <form onSubmit={submit} className="space-y-5">
             <div className="grid grid-cols-2 gap-4">
               {(
                 [
-                  [true, "Joyfully accept ❤️"],
-                  [false, "Regretfully decline"],
+                  [true, "Yes"],
+                  [false, "No"],
                 ] as const
               ).map(([v, l]) => (
                 <button
@@ -85,7 +85,7 @@ export default function RsvpSection() {
                     onChange={(e) => setHeadcount(+e.target.value)}
                     className="input"
                   >
-                    {[1, 2, 3].map((n) => (
+                    {[1, 2, 3, 4].map((n) => (
                       <option key={n} value={n}>
                         {n}
                       </option>
