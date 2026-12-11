@@ -136,10 +136,12 @@ export default function GiftRegistryPage() {
                       <p className="text-xs text-slate-soft my-2">
                         {i.description}
                       </p>
-                      <div className="flex justify-between text-xs font-semibold mb-2">
-                        <a href={i.shop_link || null} target="_blank">
+                      <div className="flex justify-between     text-xs font-semibold mb-2">
+                        {i.shop_link && (
+                        <a href={i.shop_link} target="_blank">
                           Link to Shop
-                        </a>
+                        </a>)
+                        }
                       </div>
                       <div className="h-2 rounded-full bg-powder-light overflow-hidden">
                         <div
