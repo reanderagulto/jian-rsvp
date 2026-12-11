@@ -122,7 +122,7 @@ export default function GiftRegistryPage() {
                     className="bg-white rounded-3xl overflow-hidden flex flex-col group">
                     {i.shop_link && (
                     <a
-                      href={i.shop_link || null}
+                      href={i.shop_link}
                       target="_blank"
                       className="w-full h-44 overflow-hidden">
                       )}
