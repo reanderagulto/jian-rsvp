@@ -66,10 +66,6 @@ export default function GiftModal({
           <label className="label">Your name *</label>
           <input name="name" required className="input" />
         </div>
-        <div>
-          <label className="label">Email or phone (private)</label>
-          <input name="contact" className="input" />
-        </div>
         <button className="btn w-full">Confirm gift</button>
       </form>
     </div>
