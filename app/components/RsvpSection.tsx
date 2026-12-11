@@ -1,11 +1,14 @@
+
 "use client";
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import SectionHead from "./SectionHead";
+
 export default function RsvpSection() {
   const [attending, setAttending] = useState(true);
   const [headcount, setHeadcount] = useState(1);
   const [note, setNote] = useState("");
+
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -14,6 +17,7 @@ export default function RsvpSection() {
       .getAll("companion")
       .map((x) => String(x).trim())
       .filter(Boolean);
+
     const { error } = await supabase.from("rsvps").insert({
       name: f.get("name"),
       contact: f.get("contact"),
@@ -22,15 +26,19 @@ export default function RsvpSection() {
       companions: attending ? companions : [],
       notes: f.get("notes"),
     });
+
     if (error) return setNote("Something went wrong. Please try again.");
+
     setNote(
       attending
         ? `Thank you ${f.get("name")}! We can't wait to celebrate with you.`
         : `Thank you ${f.get("name")} for letting us know. You will be missed!`,
     );
+
     form.reset();
     setHeadcount(1);
   }
+
   return (
     <section id="rsvp" className="bg-powder-light">
       <div className="max-w-5xl mx-auto px-4 py-10 md:py-16">
@@ -39,6 +47,7 @@ export default function RsvpSection() {
           className="bg-white rounded-3xl p-6 sm:p-10 border-gold-accent/40"
         >
           <SectionHead title="RSVP" />
+
           <form onSubmit={submit} className="space-y-5">
             <div className="grid grid-cols-2 gap-4">
               {(
@@ -51,18 +60,22 @@ export default function RsvpSection() {
                   type="button"
                   key={String(v)}
                   onClick={() => setAttending(v)}
-                  className={`p-4 rounded-2xl border-2 text-sm font-semibold ${attending === v ? "border-deep-blue bg-powder-light" : "border-powder-blue bg-white"}`}>
+                  className={`p-4 rounded-2xl border-2 text-sm font-semibold ${attending === v ? "border-deep-blue bg-powder-light" : "border-powder-blue bg-white"}`}
+                >
                   {l}
                 </button>
               ))}
             </div>
+
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="label">Full name *</label>
                 <input name="name" required className="input" />
               </div>
               <div>
+              </div>
             </div>
+
             {attending && (
               <>
                 <div>
@@ -70,7 +83,8 @@ export default function RsvpSection() {
                   <select
                     value={headcount}
                     onChange={(e) => setHeadcount(+e.target.value)}
-                    className="input">
+                    className="input"
+                  >
                     {[1, 2, 3].map((n) => (
                       <option key={n} value={n}>
                         {n}
@@ -78,6 +92,7 @@ export default function RsvpSection() {
                     ))}
                   </select>
                 </div>
+
                 {Array.from({ length: headcount - 1 }, (_, i) => (
                   <input
                     key={i}
@@ -89,10 +104,14 @@ export default function RsvpSection() {
                 ))}
               </>
             )}
+
             <div>
-              <label className="label">Note for the parents (optional)</label>
+              <label className="label">
+                Note for the parents (optional)
+              </label>
               <textarea name="notes" rows={2} className="input" />
             </div>
+
             <div className="text-center w-[max-content] mx-auto">
               <button className="btn">Send RSVP</button>
             </div>
