@@ -62,9 +62,6 @@ export default function RsvpSection() {
                 <input name="name" required className="input" />
               </div>
               <div>
-                <label className="label">Email or phone *</label>
-                <input name="contact" required className="input" />
-              </div>
             </div>
             {attending && (
               <>
@@ -74,10 +71,9 @@ export default function RsvpSection() {
                     value={headcount}
                     onChange={(e) => setHeadcount(+e.target.value)}
                     className="input">
-                    {[1, 2, 3, 4, 5].map((n) => (
+                    {[1, 2, 3].map((n) => (
                       <option key={n} value={n}>
                         {n}
-                        {n === 5 ? "+" : ""}
                       </option>
                     ))}
                   </select>
@@ -88,6 +84,7 @@ export default function RsvpSection() {
                     name="companion"
                     placeholder={`Guest ${i + 2} full name`}
                     className="input"
+                    required
                   />
                 ))}
               </>
