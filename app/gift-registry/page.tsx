@@ -49,8 +49,7 @@ export default function GiftRegistryPage() {
       <main className="min-h-screen pt-24 md:pt-32 pb-16 px-4 max-w-5xl mx-auto">
         <div
           data-aos="fade-up"
-          className="bg-white rounded-3xl p-8 text-center mb-8"
-        >
+          className="bg-white rounded-3xl p-8 text-center mb-8">
           <SectionHead title="Our Wishlist" />
           <Link
             href="/"
@@ -120,26 +119,29 @@ export default function GiftRegistryPage() {
                     key={i.id}
                     data-aos="fade-up"
                     data-aos-delay={(idx % 3) * 80}
-                    className="bg-white rounded-3xl overflow-hidden flex flex-col group"
-                  >
-                    <div className="w-full h-44 overflow-hidden">
+                    className="bg-white rounded-3xl overflow-hidden flex flex-col group">
+                    <a
+                      href={i.shop_link || null}
+                      target="_blank"
+                      className="w-full h-44 overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={imageUrl}
                         alt={i.name}
                         className="h-44 w-full object-cover transition-all duration-300 ease-in-out group-hover:scale-110"
                       />
-                    </div>
+                    </a>
                     <div className="p-6 flex-1">
                       <h3 className="heading text-xl">{i.name}</h3>
                       <p className="text-xs text-slate-soft my-2">
                         {i.description}
                       </p>
-                      <div className="flex justify-between text-xs font-semibold mb-2">
-                        <span>{i.price_range}</span>
-                        <span className="text-gold-accent">
-                          {i.covered} of {i.needed} covered
-                        </span>
+                      <div className="flex justify-between     text-xs font-semibold mb-2">
+                        {i.shop_link && (
+                        <a href={i.shop_link} target="_blank">
+                          Link to Shop
+                        </a>)
+                        }
                       </div>
                       <div className="h-2 rounded-full bg-powder-light overflow-hidden">
                         <div
@@ -180,8 +182,7 @@ export default function GiftRegistryPage() {
 
           <details
             data-aos="fade-up"
-            className="glass rounded-3xl p-6 max-w-2xl mx-auto text-center"
-          >
+            className="glass rounded-3xl p-6 max-w-2xl mx-auto text-center">
             <summary className="heading text-xl cursor-pointer">
               Optional monetary gift
             </summary>

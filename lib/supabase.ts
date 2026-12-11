@@ -43,7 +43,6 @@ export type Msg = {
 };
 export const CATEGORIES = [
   "Baby Essentials",
-  "Clothing & Wear",
   "Feeding",
   "Bath & Nursery",
   "Toys & Books",

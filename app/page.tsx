@@ -70,7 +70,6 @@ export default function Home() {
       <Gallery images={images} s={s} />
       <RsvpSection />
       <Registry s={s} />
-      <Guestbook msgs={msgs} s={s} />
       <Footer s={s} />
     </>
   );

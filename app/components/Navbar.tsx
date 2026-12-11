@@ -7,7 +7,6 @@ import { type Settings, assetUrl } from "@/lib/supabase";
 const BASE_LINKS = [
   { href: "/#details", label: "Event details" },
   { href: "/#gifts", label: "Gift Registry" },
-  { href: "/#messages", label: "Message Board" },
 ];
 
 export default function Navbar({
