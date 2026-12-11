@@ -1,3 +1,4 @@
+
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -121,18 +122,20 @@ export default function GiftRegistryPage() {
                     data-aos-delay={(idx % 3) * 80}
                     className="bg-white rounded-3xl overflow-hidden flex flex-col group">
                     {i.shop_link && (
-                    <a
-                      href={i.shop_link}
-                      target="_blank"
-                      className="w-full h-44 overflow-hidden">
-                      )}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={imageUrl}
-                        alt={i.name}
-                        className="h-44 w-full object-cover transition-all duration-300 ease-in-out group-hover:scale-110"
-                      />
-                    </a>
+                      <a
+                        href={i.shop_link}
+                        target="_blank"
+                        className="w-full h-44 overflow-hidden"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={imageUrl}
+                          alt={i.name}
+                          className="h-44 w-full object-cover transition-all duration-300 ease-in-out group-hover:scale-110"
+                        />
+                      </a>
+                    )}
+
                     <div className="p-6 flex-1">
                       <h3 className="heading text-xl">{i.name}</h3>
                       <p className="text-xs text-slate-soft my-2">
@@ -140,10 +143,10 @@ export default function GiftRegistryPage() {
                       </p>
                       <div className="flex justify-between     text-xs font-semibold mb-2">
                         {i.shop_link && (
-                        <a href={i.shop_link} target="_blank">
-                          Link to Shop
-                        </a>)
-                        }
+                          <a href={i.shop_link} target="_blank">
+                            Link to Shop
+                          </a>
+                        )}
                       </div>
                       <div className="h-2 rounded-full bg-powder-light overflow-hidden">
                         <div
