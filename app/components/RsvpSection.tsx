@@ -19,7 +19,6 @@ export default function RsvpSection() {
 
     const { error } = await supabase.from("rsvps").insert({
       name: f.get("name"),
-      contact: f.get("contact"),
       attending,
       headcount: attending ? headcount : 0,
       companions: attending ? companions : [],
