@@ -1,6 +1,6 @@
 import SectionHead from "./SectionHead";
 import type { Settings } from "@/lib/supabase";
-import EventMap from "./EventMap";
+import EventMap, { resolveMapLink } from "./EventMap";
 
 export default function EventDetails({ s }: { s: Settings }) {
   const details = {
@@ -11,6 +11,11 @@ export default function EventDetails({ s }: { s: Settings }) {
     borderClass: "border-t-gold-accent",
   };
   const { title, time, venue, address, borderClass } = details;
+  const mapHref =
+    resolveMapLink(s.mapLink) ??
+    (venue || address
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${venue ?? ""} ${address ?? ""}`.trim())}`
+      : null);
 
   return (
     <section id="details" className="bg-white">
@@ -29,7 +34,19 @@ export default function EventDetails({ s }: { s: Settings }) {
             <div className="mb-5 border-b-2 pb-3">
               <h4 className="font-semibold text-sm">Venue</h4>
               <p className="text-sm font-semibold mt-2">{venue}</p>
-              <p className="text-sm text-slate-soft">{address}</p>
+              {address &&
+                (mapHref ? (
+                  <a
+                    href={mapHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-slate-soft underline decoration-powder-blue underline-offset-2 hover:text-deep-blue hover:decoration-deep-blue transition inline-block mt-0.5"
+                  >
+                    {address}
+                  </a>
+                ) : (
+                  <p className="text-sm text-slate-soft">{address}</p>
+                ))}
             </div>
             {s.dressCode && (
               <div className="mb-5 border-b-2 pb-3">
@@ -48,6 +65,7 @@ export default function EventDetails({ s }: { s: Settings }) {
           <div data-aos="fade-left" data-aos-delay="120" className="h-full">
             <EventMap
               iframe={s.googleMapIframe}
+              mapLink={s.mapLink}
               query={`${s.ceremonyVenue} ${s.ceremonyAddress}`}
               title={`Map to ${s.ceremonyVenue}`}
             />

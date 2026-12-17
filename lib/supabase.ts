@@ -64,3 +64,26 @@ export const assetUrl = (path?: string | null) =>
   path
     ? supabase.storage.from("site-assets").getPublicUrl(path).data.publicUrl
     : undefined;
+
+export function parseBankQrCodes(raw: unknown): string[] {
+  if (Array.isArray(raw)) {
+    return raw.filter((u): u is string => typeof u === "string" && u.length > 0);
+  }
+  if (typeof raw !== "string" || !raw.trim()) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((u): u is string => typeof u === "string" && u.length > 0)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export function getSiteAssetPath(url?: string | null): string | null {
+  if (!url) return null;
+  const marker = "/storage/v1/object/public/site-assets/";
+  const idx = url.indexOf(marker);
+  if (idx < 0) return null;
+  return url.slice(idx + marker.length).split("?")[0];
+}
