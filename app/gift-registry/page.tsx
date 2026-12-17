@@ -2,7 +2,13 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CATEGORIES, supabase, type Item, type Settings } from "@/lib/supabase";
+import {
+  CATEGORIES,
+  parseBankQrCodes,
+  supabase,
+  type Item,
+  type Settings,
+} from "@/lib/supabase";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SectionHead from "../components/SectionHead";
@@ -36,6 +42,7 @@ export default function GiftRegistryPage() {
   }, [load]);
 
   const shown = cat === "All" ? items : items.filter((i) => i.category === cat);
+  const qrCodes = parseBankQrCodes(s.bankQrCodes);
 
   function copyAccountNumber() {
     if (!s.accountNumber) return;
@@ -191,27 +198,47 @@ export default function GiftRegistryPage() {
             <summary className="heading text-xl cursor-pointer">
               Optional monetary gift
             </summary>
-            <p className="text-xs text-slate-soft mt-4">
-              Toward {s.babyName || "our little one"}&apos;s future savings.
-              There is zero expectation.
-            </p>
-            <div className="text-xs mt-3 space-y-1">
-              <p>
-                <b>Bank / wallet:</b> {s.bankName}
-              </p>
-              <p>
-                <b>Account name:</b> {s.accountName}
-              </p>
-              <p>
-                <b>Account #:</b> {s.accountNumber}{" "}
-                <button
-                  type="button"
-                  className="text-gold-accent underline"
-                  onClick={copyAccountNumber}>
-                  {copied ? "Copied!" : "Copy"}
-                </button>
-              </p>
-            </div>
+            {(s.bankName || s.accountName || s.accountNumber) && (
+              <div className="text-xs mt-3 space-y-1">
+                {s.bankName && (
+                  <p>
+                    <b>Bank / wallet:</b> {s.bankName}
+                  </p>
+                )}
+                {s.accountName && (
+                  <p>
+                    <b>Account name:</b> {s.accountName}
+                  </p>
+                )}
+                {s.accountNumber && (
+                  <p>
+                    <b>Account #:</b> {s.accountNumber}{" "}
+                    <button
+                      type="button"
+                      className="text-gold-accent underline"
+                      onClick={copyAccountNumber}>
+                      {copied ? "Copied!" : "Copy"}
+                    </button>
+                  </p>
+                )}
+              </div>
+            )}
+            {qrCodes.length > 0 && (
+              <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
+                {qrCodes.map((url, idx) => (
+                  <div
+                    key={url}
+                    className="w-[450px] h-[550px] rounded-2xl border border-powder-blue bg-white p-2 overflow-hidden shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={url}
+                      alt={`Bank QR code ${idx + 1}`}
+                      className="w-full h-full object-fill"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </details>
 
           {giftItem && (
