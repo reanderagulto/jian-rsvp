@@ -27,7 +27,6 @@ export type Claim = {
 export type Rsvp = {
   id: string;
   name: string;
-  contact: string;
   attending: boolean;
   headcount: number;
   companions: string[];
