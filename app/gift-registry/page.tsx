@@ -1,4 +1,3 @@
-
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -132,8 +131,7 @@ export default function GiftRegistryPage() {
                       <a
                         href={i.shop_link}
                         target="_blank"
-                        className="w-full h-44 overflow-hidden"
-                      >
+                        className="w-full h-44 overflow-hidden">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={imageUrl}
@@ -228,7 +226,7 @@ export default function GiftRegistryPage() {
                 {qrCodes.map((url, idx) => (
                   <div
                     key={url}
-                    className="w-[450px] h-[550px] rounded-2xl border border-powder-blue bg-white p-2 overflow-hidden shrink-0">
+                    className="w-full sm:w-[90%] h-[450px] max-w-[450px] md:h-[550px] rounded-2xl border border-powder-blue bg-white p-2 overflow-hidden shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={url}
